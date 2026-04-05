@@ -1,0 +1,66 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Productivity Dashboard</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+
+  <body>
+    <h1>Productivity Dashboard</h1>
+
+    <h2>Website Usage</h2>
+
+    <canvas id="siteChart"></canvas>
+
+    <h2>Productivity Report</h2>
+
+    <canvas id="productivityChart"></canvas>
+
+    <script>
+      fetch("http://localhost:5000/data")
+        .then((res) => res.json())
+        .then((data) => {
+          let sites = {};
+
+          data.forEach((d) => {
+            sites[d.website] = (sites[d.website] || 0) + d.time;
+          });
+
+          const labels = Object.keys(sites);
+          const values = Object.values(sites);
+
+          new Chart(document.getElementById("siteChart"), {
+            type: "bar",
+
+            data: {
+              labels: labels,
+              datasets: [
+                {
+                  label: "Time Spent",
+                  data: values,
+                },
+              ],
+            },
+          });
+        });
+
+      fetch("http://localhost:5000/weekly-report")
+        .then((res) => res.json())
+        .then((report) => {
+          new Chart(document.getElementById("productivityChart"), {
+            type: "pie",
+
+            data: {
+              labels: ["Productive", "Unproductive"],
+              datasets: [
+                {
+                  data: [report.productive, report.unproductive],
+                },
+              ],
+            },
+          });
+        });
+    </script>
+  </body>
+</html>
