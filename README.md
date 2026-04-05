@@ -77,3 +77,5 @@ The extension helps users become more aware of their browsing habits and encoura
 
 <img width="1866" height="910" alt="Image" src="https://github.com/user-attachments/assets/fb5f67aa-444b-4536-b592-1a273f1de825" />
 
+<img width="1876" height="868" alt="Image" src="https://github.com/user-attachments/assets/95e46f4b-337f-425c-8167-07d4dbcdfa5b" />
+
